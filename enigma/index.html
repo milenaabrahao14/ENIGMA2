@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Enigma 2</title>
+
+<!-- Fonte elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #d4af37;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cinzel', serif;
+}
+
+.container {
+    text-align: center;
+    animation: fadeIn 2s ease;
+}
+
+/* TOPO */
+.top {
+    font-size: 20px;
+    letter-spacing: 2px;
+    opacity: 0.85;
+    margin-bottom: 60px;
+}
+
+/* TEXTO PRINCIPAL */
+.main {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    margin-bottom: 50px;
+}
+
+/* SUBTEXTO */
+.sub {
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    opacity: 0.9;
+    margin-bottom: 80px;
+}
+
+/* BOTÃO */
+button {
+    background-color: transparent;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    padding: 18px 70px;
+    font-size: 22px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+/* ANIMAÇÃO BOTÃO */
+button:hover {
+    background-color: #d4af37;
+    color: #000;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+    transform: scale(1.08);
+}
+
+/* ENTRADA SUAVE */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="top">Enigma 2</div>
+
+    <div class="main">CICADA 2212</div>
+
+    <div class="sub">Lembre-se: o tempo é curto 🕘</div>
+
+    <button onclick="window.location.href='enigma1.html'">
+        Começar jogo
+    </button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Enigma 2</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: radial-gradient(circle at center, #050505, #000);
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* container */
+#campo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.9;
+}
+
+/* letras */
+.letra {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.15s ease, opacity 0.4s;
+    cursor: default;
+}
+
+/* fuga do mouse */
+.letra.fugir {
+    transform: translate(
+        calc(var(--dx) * 1px),
+        calc(var(--dy) * 1px)
+    );
+    opacity: 0.5;
+}
+
+/* reaparição */
+.letra.teleporte {
+    opacity: 0;
+}
+
+/* botão */
+button {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 60px;
+    background: transparent;
+    border: 1.5px solid #d4af37;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: #d4af37;
+    color: #000;
+    box-shadow: 0 0 25px rgba(212,175,55,0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="campo">
+Quanto mais de perto,<br>
+ Menos você vê.  <br>
+ menos eles permanecem.
+</div>
+
+<button onclick="location.href='enigma4.html'">
+PROSSEGUIR
+</button>
+
+<script>
+const campo = document.getElementById("campo");
+const texto = campo.innerText;
+campo.innerHTML = "";
+
+/* cria letras separadas */
+[...texto].forEach(l => {
+    const span = document.createElement("span");
+    span.className = "letra";
+    span.innerText = l === " " ? "\u00A0" : l;
+    campo.appendChild(span);
+});
+
+/* fuga do cursor */
+document.addEventListener("mousemove", e => {
+    document.querySelectorAll(".letra").forEach(letra => {
+        const r = letra.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+
+        if (dist < 80) {
+            letra.style.setProperty("--dx", -dx / 2);
+            letra.style.setProperty("--dy", -dy / 2);
+            letra.classList.add("fugir");
+        } else {
+            letra.classList.remove("fugir");
+            letra.style.removeProperty("--dx");
+            letra.style.removeProperty("--dy");
+        }
+    });
+});
+
+/* desaparecimento aleatório */
+setInterval(() => {
+    const letras = document.querySelectorAll(".letra");
+    const alvo = letras[Math.floor(Math.random() * letras.length)];
+
+    alvo.classList.add("teleporte");
+    setTimeout(() => {
+        alvo.style.transform =
+            `translate(${Math.random()*40-20}px, ${Math.random()*40-20}px)`;
+        alvo.classList.remove("teleporte");
+        alvo.style.opacity = 1;
+    }, 400);
+}, 3000);
+</script>
+
+</body>
+</html>
